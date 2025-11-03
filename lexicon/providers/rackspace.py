@@ -22,11 +22,14 @@ def _async_request_completed(payload):
     return False
 
 def ProviderParser(subparser):
-    subparser.add_argument("--auth-account", help="specify account number used to authenticate")
-    subparser.add_argument("--auth-username", help="specify username used to authenticate. Only used if --auth-token is empty.")
-    subparser.add_argument("--auth-api-key", help="specify api key used to authenticate. Only used if --auth-token is empty.")
-    subparser.add_argument("--auth-token", help="specify token used authenticate. If empty, the username and api key will be used to create a token.")
-    subparser.add_argument("--sleep-time", type=float, default=1, help="number of seconds to wait between update requests.")
+    """TODO: Implement this function"""
+    subparser.add_argument('--auth-username', help='Rackspace username for authentication')
+    subparser.add_argument('--auth-api-key', help='Rackspace API key for authentication')
+    subparser.add_argument('--auth-account', help='Rackspace account number')
+    subparser.add_argument('--auth-token', help='Rackspace auth token (optional, will be generated if not provided)')
+    subparser.add_argument('--domain', help='Domain name to manage')
+    subparser.add_argument('--ttl', type=int, help='TTL for DNS records')
+    subparser.add_argument('--sleep-time', default='1', help='Sleep time between async request polls (default: 1)')
 
 class Provider(BaseProvider):
 
