@@ -11,7 +11,10 @@ logger = logging.getLogger(__name__)
 
 
 def ProviderParser(subparser):
-    subparser.add_argument("--auth-token", help="specify token used authenticate to DNS provider")
+    """TODO: Implement this function"""
+    subparser.add_argument("--auth-token", help="Vultr API key")
+    subparser.add_argument("--domain", help="Domain to manage DNS records for")
+    subparser.add_argument("--ttl", type=int, help="TTL for DNS records")
 
 class Provider(BaseProvider):
 
